@@ -17,6 +17,7 @@ import {
   FileText,
   Webhook,
   Mail,
+  X,
 } from "lucide-react"
 
 const navItems = [
@@ -27,27 +28,45 @@ const navItems = [
   { href: "/projects", label: "Projetos", icon: FolderKanban },
   { href: "/projects/kanban", label: "Kanban Projetos", icon: Columns3 },
   { href: "/briefings", label: "Briefings", icon: FileText },
-  { href: "/communications", label: "Comunicação", icon: Mail }, // Added Communications
+  { href: "/communications", label: "Comunicação", icon: Mail },
   { href: "/services", label: "Serviços", icon: Briefcase },
   { href: "/automations", label: "Automações", icon: Webhook },
   { href: "/settings", label: "Configurações", icon: Settings },
 ]
 
-export function Sidebar() {
+interface SidebarProps {
+  onClose?: () => void
+  className?: string
+}
+
+export function Sidebar({ onClose, className }: SidebarProps) {
   const pathname = usePathname()
 
   return (
-    <aside className="fixed left-0 top-0 z-40 h-screen w-64 border-r border-border bg-sidebar">
+    <aside className={cn(
+      "fixed left-0 top-0 z-50 h-screen w-64 border-r border-border bg-sidebar transition-transform duration-300 lg:translate-x-0",
+      className
+    )}>
       <div className="flex h-full flex-col">
         {/* Logo */}
-        <div className="flex h-16 items-center gap-3 border-b border-sidebar-border px-6">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary neon-glow">
-            <Brain className="h-6 w-6 text-primary-foreground" />
+        <div className="flex h-16 items-center justify-between border-b border-sidebar-border px-6">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary neon-glow">
+              <Brain className="h-6 w-6 text-primary-foreground" />
+            </div>
+            <div>
+              <h1 className="text-lg font-bold text-sidebar-foreground neon-text">Seder IA</h1>
+              <p className="text-xs text-muted-foreground">Saúde Inteligente</p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-lg font-bold text-sidebar-foreground neon-text">AI-Focus</h1>
-            <p className="text-xs text-muted-foreground">Health</p>
-          </div>
+          {onClose && (
+            <button
+              onClick={onClose}
+              className="lg:hidden p-2 text-muted-foreground hover:text-foreground"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          )}
         </div>
 
         {/* Navigation */}

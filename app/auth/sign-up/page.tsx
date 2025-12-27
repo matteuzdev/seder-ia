@@ -100,7 +100,7 @@ export default function SignUpPage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/20 border border-cyan-500/30">
               <Zap className="h-6 w-6 text-cyan-400" />
             </div>
-            <span className="text-2xl font-bold text-foreground">AI-Focus Health</span>
+            <span className="text-2xl font-bold text-foreground">Seder IA</span>
           </div>
 
           <Card className="bg-card/50 border-border/50 backdrop-blur">

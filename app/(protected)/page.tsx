@@ -20,45 +20,41 @@ export default function DashboardPage() {
   })
 
   return (
-    <div className="min-h-screen bg-background">
-      <Sidebar />
-
-      <main className="pl-64">
-        {/* Header */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/95 px-8 backdrop-blur">
-          <div>
-            <h1 className="text-xl font-bold text-foreground">Dashboard</h1>
-            <p className="text-sm text-muted-foreground capitalize">{today}</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <NotificationsDropdown />
-            <CalendarDropdown />
-            <UserMenu />
-          </div>
-        </header>
-
-        {/* Dashboard Content */}
-        <div className="p-8">
-          {/* Top Row - Large Cards */}
-          <div className="grid gap-6 lg:grid-cols-2">
-            <FocusThermometer />
-            <RevenueGoal />
-          </div>
-
-          {/* Middle Row */}
-          <div className="mt-6 grid gap-6 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <CriticalActions />
-            </div>
-            <RecentWins />
-          </div>
-
-          {/* Bottom Row */}
-          <div className="mt-6">
-            <ProjectOverview />
-          </div>
+    <div className="flex flex-col gap-6">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-foreground">Dashboard</h1>
+          <p className="text-sm text-muted-foreground capitalize">{today}</p>
         </div>
-      </main>
+        <div className="flex items-center gap-3">
+          <NotificationsDropdown />
+          <CalendarDropdown />
+          <UserMenu />
+        </div>
+      </div>
+
+      {/* Dashboard Content */}
+      <div className="flex flex-col gap-6">
+        {/* Top Row - Large Cards */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <FocusThermometer />
+          <RevenueGoal />
+        </div>
+
+        {/* Middle Row */}
+        <div className="grid gap-6 lg:grid-cols-1 xl:grid-cols-3">
+          <div className="xl:col-span-2">
+            <CriticalActions />
+          </div>
+          <RecentWins />
+        </div>
+
+        {/* Bottom Row */}
+        <div>
+          <ProjectOverview />
+        </div>
+      </div>
 
       {/* Deviation Alert */}
       <DeviationAlert />

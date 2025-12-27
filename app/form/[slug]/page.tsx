@@ -327,7 +327,7 @@ export default function PublicFormPage() {
             </Button>
 
             <p className="text-xs text-center text-white/40">
-              Powered by <span className="text-cyan-400 font-medium">AI-Focus Health</span>
+              Powered by <span className="text-cyan-400 font-medium">Seder IA</span>
             </p>
           </form>
         </div>

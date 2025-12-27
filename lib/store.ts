@@ -536,7 +536,7 @@ const initialBriefingTemplates: BriefingTemplate[] = [
     createdAt: new Date(),
     fields: [
       { id: "w1", type: "text", label: "Nome da Empresa", required: true },
-      { id: "w2", type: "email", required: true },
+      { id: "w2", type: "email", label: "Email de Contato", required: true },
       {
         id: "w3",
         type: "select",
@@ -611,7 +611,7 @@ Nossa equipe irá analisar suas necessidades e em breve entraremos em contato co
 Enquanto isso, fique à vontade para nos contatar se tiver alguma dúvida.
 
 Atenciosamente,
-Equipe AI-Focus Health`,
+Equipe Seder IA`,
     category: "welcome",
     variables: ["client_name", "project_name"],
     createdAt: new Date(),
@@ -634,7 +634,7 @@ Acesse o link abaixo para visualizar todos os detalhes:
 Estamos à disposição para agendar uma reunião e tirar todas as suas dúvidas.
 
 Atenciosamente,
-Equipe AI-Focus Health`,
+Equipe Seder IA`,
     category: "proposal",
     variables: ["client_name", "project_name", "project_value", "proposal_link"],
     createdAt: new Date(),
@@ -658,7 +658,7 @@ Próximos passos:
 Qualquer dúvida, estamos à disposição.
 
 Atenciosamente,
-Equipe AI-Focus Health`,
+Equipe Seder IA`,
     category: "update",
     variables: ["client_name", "project_name", "project_status", "project_progress", "next_steps"],
     createdAt: new Date(),
@@ -677,7 +677,7 @@ Gostaríamos de saber se ainda podemos ajudá-lo com {{opportunity_title}}.
 Se tiver alguma dúvida ou precisar de mais informações, estou à disposição para uma conversa rápida.
 
 Atenciosamente,
-Equipe AI-Focus Health`,
+Equipe Seder IA`,
     category: "followup",
     variables: ["client_name", "opportunity_title"],
     createdAt: new Date(),
@@ -704,24 +704,24 @@ const initialEmailLogs: EmailLog[] = []
 
 // Local storage helpers
 const STORAGE_KEYS = {
-  clients: "ai-focus-clients",
-  projects: "ai-focus-projects",
-  services: "ai-focus-services",
-  focusLog: "ai-focus-log",
-  focusTasks: "ai-focus-tasks",
-  pomodoroSessions: "ai-focus-pomodoro",
-  kanbanCards: "ai-focus-kanban",
-  opportunities: "ai-focus-opportunities",
-  briefingTemplates: "ai-focus-briefing-templates",
-  briefingResponses: "ai-focus-briefing-responses",
-  webhooks: "ai-focus-webhooks",
-  apiKeys: "ai-focus-api-keys",
-  globalPomodoro: "ai-focus-global-pomodoro",
-  notifications: "ai-focus-notifications",
-  emailTemplates: "aifh_email_templates",
-  emailCampaigns: "aifh_email_campaigns",
-  emailSequences: "aifh_email_sequences",
-  emailLogs: "aifh_email_logs",
+  clients: "seder-clients",
+  projects: "seder-projects",
+  services: "seder-services",
+  focusLog: "seder-log",
+  focusTasks: "seder-tasks",
+  pomodoroSessions: "seder-pomodoro",
+  kanbanCards: "seder-kanban",
+  opportunities: "seder-opportunities",
+  briefingTemplates: "seder-briefing-templates",
+  briefingResponses: "seder-briefing-responses",
+  webhooks: "seder-webhooks",
+  apiKeys: "seder-api-keys",
+  globalPomodoro: "seder-global-pomodoro",
+  notifications: "seder-notifications",
+  emailTemplates: "seder_email_templates",
+  emailCampaigns: "seder_email_campaigns",
+  emailSequences: "seder_email_sequences",
+  emailLogs: "seder_email_logs",
 }
 
 function getFromStorage<T>(key: string, defaultValue: T): T {
@@ -860,9 +860,9 @@ export function useProjects() {
       projects.map((p) =>
         p.id === projectId
           ? {
-              ...p,
-              deliverables: p.deliverables.map((d) => (d.id === deliverableId ? { ...d, ...updates } : d)),
-            }
+            ...p,
+            deliverables: p.deliverables.map((d) => (d.id === deliverableId ? { ...d, ...updates } : d)),
+          }
           : p,
       ),
       false, // Disable revalidation
@@ -1260,7 +1260,7 @@ export function useApiKeys() {
   const { data, error, isLoading } = useSWR("apiKeys", apiKeysFetcher)
 
   const generateKey = (name: string, permissions: string[]) => {
-    const key = `aifh_${Array.from({ length: 32 }, () => Math.random().toString(36)[2]).join("")}`
+    const key = `seder_${Array.from({ length: 32 }, () => Math.random().toString(36)[2]).join("")}`
     const newKey: ApiKey = {
       id: `ak-${Date.now()}`,
       name,

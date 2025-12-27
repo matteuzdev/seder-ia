@@ -1,8 +1,5 @@
-"use client"
-
 import type React from "react"
-
-import { GlobalPomodoroWidget } from "@/components/global-pomodoro-widget"
+import { AppShell } from "@/components/app-shell"
 
 export default function ProtectedLayout({
   children,
@@ -10,9 +7,8 @@ export default function ProtectedLayout({
   children: React.ReactNode
 }) {
   return (
-    <>
+    <AppShell>
       {children}
-      <GlobalPomodoroWidget />
-    </>
+    </AppShell>
   )
 }

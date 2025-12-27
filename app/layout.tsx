@@ -8,8 +8,8 @@ const _inter = Inter({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "AI-Focus Health | Sistema de Gestão",
-  description: "Sistema inteligente para gerenciar projetos de IA e automação no setor de saúde",
+  title: "Seder IA | Gestão Inteligente de Saúde",
+  description: "Sistema inteligente para organizar e gerenciar processos de saúde com IA",
   generator: "v0.app",
   icons: {
     icon: [
@@ -40,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <body className={`font-sans antialiased`}>
         {children}
         <Analytics />

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: seder-ia
+    runtime: node
+    plan: free # Você pode mudar para 'starter' se precisar de mais performance
+    buildCommand: pnpm install && pnpm build
+    startCommand: pnpm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.x
+      - key: PNPM_VERSION
+        value: 9.x
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false # Você precisará preencher isso no painel do Render
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false # Você precisará preencher isso no painel do Render
